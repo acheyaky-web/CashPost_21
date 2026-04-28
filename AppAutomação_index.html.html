@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AutoPost Afiliado Pro | Gerador de Conteúdo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      color: #edf2ff;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #bbf7d0, #4ade80, #22c55e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      background: rgba(34, 197, 94, 0.2);
+      border-radius: 40px;
+      padding: 6px 16px;
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #86efac;
+      backdrop-filter: blur(4px);
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1.5rem;
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(74, 222, 128, 0.4);
+      background: rgba(30, 41, 59, 0.85);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+      color: #cbd5e6;
+      border-left: 3px solid #22c55e;
+      padding-left: 12px;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, #22c55e, #16a34a);
+      border: none;
+      color: white;
+      font-weight: 700;
+      border-radius: 40px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-shadow: 0 8px 18px rgba(34, 197, 94, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(105deg, #16a34a, #15803d);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      border: none;
+      color: #e2e8f0;
+      font-weight: 600;
+      border-radius: 40px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+      transform: translateY(-1px);
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .template-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .template-btn:hover {
+      border-color: #22c55e;
+      background: #22c55e20;
+    }
+
+    .results-tabs {
+      margin-top: 1.5rem;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 20px;
+      color: #94a3b8;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .tab-btn.active {
+      color: #22c55e;
+      background: rgba(34, 197, 94, 0.1);
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-area {
+      position: relative;
+    }
+
+    .result-textarea {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      min-height: 200px;
+    }
+
+    .copy-btn-float {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #22c55e;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-btn-float:hover {
+      background: #16a34a;
+      transform: scale(1.05);
+    }
+
+    .metrics {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #334155;
+    }
+
+    .metric {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 12px;
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #22c55e;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .toast-message {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      backdrop-filter: blur(12px);
+      border-left: 5px solid #22c55e;
+      padding: 12px 24px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      animation: slideUp 0.3s ease;
+      pointer-events: none;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      color: #475569;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      body {
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>🚀 AutoPost Afiliado <span style="font-size: 1.2rem;">Professional</span></h1>
+    <div class="hero-badge">
+      ⚡ IA Generativa | 🎯 Alta Conversão | 📈 Tendências 2026
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <div class="card">
+      <h3>📦 Dados do Produto</h3>
+      <div class="input-group">
+        <label>🏷️ Nome do Produto *</label>
+        <input type="text" id="produto" placeholder="Ex: Curso Marketing 4.0, Smartwatch X200" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label>🔗 Link de Afiliado</label>
+        <input type="text" id="link" placeholder="https://hotmart.com/seu-link">
+      </div>
+      <div class="input-group">
+        <label>📝 Descrição / Benefícios</label>
+        <textarea id="descricao" placeholder="Diferenciais, bônus, depoimentos..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Personalização</h3>
+      <div class="input-group">
+        <label>🎯 Nicho / Segmento</label>
+        <select id="nicho">
+          <option value="geral">📌 Geral / Variado</option>
+          <option value="saude">💪 Saúde & Bem-estar</option>
+          <option value="tecnologia">💻 Tecnologia & Gadgets</option>
+          <option value="educacao">📚 Educação & Cursos</option>
+          <option value="beleza">💄 Beleza & Estética</option>
+          <option value="financeiro">💰 Finanças & Investimentos</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>🎭 Tom de Voz</label>
+        <select id="tomVoz">
+          <option value="urgente">🔥 Urgente / Escassez</option>
+          <option value="autoridade">🎓 Autoridade / Expert</option>
+          <option value="amigavel">😊 Amigável / Próximo</option>
+          <option value="humor">😂 Humor / Descontraído</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>📱 Plataforma Principal</label>
+        <select id="plataforma">
+          <option value="instagram">Instagram / Reels</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube Shorts</option>
+          <option value="facebook">Facebook</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <h3>⚡ Templates Rápidos</h3>
+    <div class="templates-grid">
+      <button class="template-btn" data-template="lancamento">🚀 Lançamento</button>
+      <button class="template-btn" data-template="promocao">🎯 Promoção Relâmpago</button>
+      <button class="template-btn" data-template="depoimento">💬 Depoimento</button>
+      <button class="template-btn" data-template="comoFunciona">⚙️ Como Funciona</button>
+      <button class="template-btn" data-template="escassez">⏰ Últimas Unidades</button>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="btnGerar" style="margin-bottom: 2rem;">
+    ✨ GERAR CONTEÚDO INTELIGENTE ✨
+  </button>
+
+  <div class="card results-tabs">
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-tab="roteiro">🎬 Roteiro</button>
+      <button class="tab-btn" data-tab="legenda">📝 Legenda</button>
+      <button class="tab-btn" data-tab="hashtags">🏷️ Hashtags</button>
+    </div>
+
+    <div class="tab-content active" id="tab-roteiro">
+      <div class="result-area">
+        <textarea id="roteiro" class="result-textarea" rows="8" placeholder="Clique em 'GERAR CONTEÚDO' para criar um roteiro persuasivo..." readonly></textarea>
+        <button class="copy-btn-float" data-copy="roteiro">📋 Copiar</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-legenda">
+      <div class="result-area">
+        <textarea id="legenda" class="result-textarea" rows="8" placeholder="Legenda otimizada para engajamento..." readonly></textarea>
+        <button class="copy-btn-float" data-copy="legenda">📋 Copiar</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-hashtags">
+      <div class="result-area">
+        <textarea id="hashtags" class="result-textarea" rows="8" placeholder="Hashtags estratégicas segmentadas..." readonly></textarea>
+        <button class="copy-btn-float" data-copy="hashtags">📋 Copiar</button>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value" id="charCount">0</div>
+        <div class="metric-label">Caracteres totais</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value" id="hashtagCount">0</div>
+        <div class="metric-label">Hashtags</div>
+      </div>
+      <div class="metric">
+        <button class="btn-secondary" id="btnCopiarTudo" style="width: 100%; margin-top: 0;">
+          📋 Copiar Tudo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    💡 Dica: Personalize nicho e tom de voz para resultados mais assertivos | Ctrl+Enter para gerar conteúdo rapidamente
+  </footer>
+</div>
+
+<script>
+  (function() {
+    const inputProduto = document.getElementById('produto');
+    const inputLink = document.getElementById('link');
+    const inputDescricao = document.getElementById('descricao');
+    const selectNicho = document.getElementById('nicho');
+    const selectTomVoz = document.getElementById('tomVoz');
+    const selectPlataforma = document.getElementById('plataforma');
+    const textareaRoteiro = document.getElementById('roteiro');
+    const textareaLegenda = document.getElementById('legenda');
+    const textareaHashtags = document.getElementById('hashtags');
+    const btnGerar = document.getElementById('btnGerar');
+    const btnCopiarTudo = document.getElementById('btnCopiarTudo');
+    
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(tab-${tabId}).classList.add('active');
+      });
+    });
+
+    function showToast(message, isError = false) {
+      const oldToast = document.querySelector('.toast-message');
+      if(oldToast) oldToast.remove();
+      
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.textContent = message;
+      if(isError) {
+        toast.style.borderLeftColor = '#ef4444';
+        toast.style.background = '#2d1a1f';
+      }
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2800);
+    }
+
+    function copyToClipboard(text, fieldName) {
+      if (!text || text.trim() === "") {
+        showToast(⚠️ Nada para copiar em ${fieldName}, true);
+        return false;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(✅ ${fieldName} copiado!);
+      }).catch(() => {
+        const textareaTemp = document.createElement('textarea');
+        textareaTemp.value = text;
+        document.body.appendChild(textareaTemp);
+        textareaTemp.select();
+        document.execCommand('copy');
+        document.body.removeChild(textareaTemp);
+        showToast(📋 ${fieldName} copiado);
+      });
+      return true;
+    }
+
+    function updateMetrics() {
+      const totalChars = (textareaRoteiro.value + textareaLegenda.value + textareaHashtags.value).length;
+      document.getElementById('charCount').textContent = totalChars;
+      
+      const hashtagText = textareaHashtags.value;
+      const hashtagMatches = hashtagText.match(/#[a-zA-Z0-9áéíóúâêôãõç]+/g);
+      const hashtagCount = hashtagMatches ? hashtagMatches.length : 0;
+      document.getElementById('hashtagCount').textContent = hashtagCount;
+    }
+
+    function getHashtagsByNicho(nicho, produtoNome) {
+      const produtoClean = produtoNome.toLowerCase().replace(/[^a-z0-9]/g, '').substring(0, 20);
+      const baseHashtags = {
+        geral: [#${produtoClean}, '#promoção', '#desconto', '#oferta', '#afiliado', '#imperdivel', '#viralizou', '#fy', '#fyp', '#paravoce'],
+        saude: [#${produtoClean}, '#saude', '#bemestar', '#vidasaudavel', '#fitness', '#treino', '#qualidadedevida', '#saudeemental'],
+        tecnologia: [#${produtoClean}, '#tecnologia', '#gadgets', '#inovacao', '#tech', '#smartwatch', '#iphone', '#android'],
+        educacao: [#${produtoClean}, '#educacao', '#cursosonline', '#aprendizado', '#desenvolvimentopessoal', '#carreira', '#sucesso'],
+        beleza: [#${produtoClean}, '#beleza', '#estetica', '#makeup', '#skincare', '#cuidadoscomapele', '#dicasdebeleza'],
+        financeiro: [#${produtoClean}, '#financas', '#investimentos', '#rendaextra', '#educacaofinanceira', '#money', '#riqueza']
+      };
+      const selected = baseHashtags[nicho] || baseHashtags.geral;
+      return [...selected, '#linknabio', '#compreagora'].slice(0, 15).join(' ');
+    }
+
+    function gerarConteudo() {
+      const produto = inputProduto.value.trim();
+      if (!produto) {
+        showToast("❌ Digite o nome do produto!", true);
+        inputProduto.focus();
+        return false;
+      }
+
+      const link = inputLink.value.trim();
+      const descricao = inputDescricao.value.trim();
+      const nicho = selectNicho.value;
+      const tomVoz = selectTomVoz.value;
+      const plataforma = selectPlataforma.value;
+
+      const templatesRoteiro = {
+        urgente: 🚨 ATENÇÃO! ÚLTIMAS HORAS! 🚨\n\nVocê ainda não conhece ${produto}?\n${descricao ? descricao + '\n' : ''}\n✅ Resultados COMPROVADOS\n✅ Oferta EXCLUSIVA\n✅ Garantia de satisfação\n\n⚠️ ESTOQUE LIMITADO!\n👉 ${link || 'Link na bio'}\n\nNÃO PERCA TEMPO! 🔥,
+        
+        autoridade: 📊 ANÁLISE DE ESPECIALISTA:\n\nApós testar exaustivamente, posso afirmar: ${produto} é referência no mercado.\n\n${descricao ? `🔍 Diferencial técnico: ${descricao}\n\n : ''}✓ Metodologia validada\n✓ Cases de sucesso\n✓ Suporte especializado\n\n💎 Adquira com segurança:\n${link || 'Link na bio'}\n\nInvista no seu crescimento profissional.`,
+        
+        amigavel: Hey! Tudo bem? 😊\n\nVim compartilhar algo que mudou MEU dia a dia: ${produto}!\n\n${descricao || 'É simples, prático e realmente funciona!'}\n\n✨ Fácil de usar\n✨ Resultados rápidos\n✨ Super acessível\n\n👉 ${link || 'Link na bio'}\n\nVem comigo que eu te explico nos detalhes! 💙,
+        
+        humor: 🤣 MANO, CÊ PRECISA VER ISSO!\n\nTava eu, desacreditado, até que... ${produto} apareceu!\n\n${descricao || 'Melhor invenção desde o pão de queijo com café!'}\n\n✅ Funciona MESMO\n✅ É mais fácil que tomar água\n✅ Preço de banana (quase)\n\n🔗 ${link || 'Corre no link'}\n\nNão boia, vem logo! 🚀😎
+      };
+
+      const roteiro = templatesRoteiro[tomVoz] || templatesRoteiro.amigavel;
+
+      let legenda = 📢 ${produto.toUpperCase()} - OFERTA IMPERDÍVEL!\n\n;
+      if (descricao) legenda += ${descricao.substring(0, 100)}\n\n;
+      legenda += 🔥 ${tomVoz === 'urgente' ? 'ÚLTIMAS UNIDADES!' : 'Garanta o seu agora!'}\n;
+      legenda += 👉 ${link || 'Link na bio'}\n\n;
+      legenda += 🎯 Plataforma: ${plataforma.toUpperCase()}\n;
+      legenda += 💬 Marca quem precisa saber disso!;
+
+      const hashtags = getHashtagsByNicho(nicho, produto);
+
+      textareaRoteiro.value = roteiro;
+      textareaLegenda.value = legenda;
+      textareaHashtags.value = hashtags;
+
+      updateMetrics();
+      showToast("✨ Conteúdo gerado com sucesso!");
+      return true;
+    }
+
+    function copiarTudo() {
+      const roteiro = textareaRoteiro.value;
+      const legenda = textareaLegenda.value;
+      const hashtags = textareaHashtags.value;
+      
+      if (!roteiro && !legenda && !hashtags) {
+        showToast("⚠️ Nenhum conteúdo gerado ainda!", true);
+        return;
+      }
+      
+      const textoCompleto = 🎬 ROTEIRO:\n${roteiro}\n\n📝 LEGENDA:\n${legenda}\n\n🏷️ HASHTAGS:\n${hashtags};
+      copyToClipboard(textoCompleto, "Conteúdo completo");
+    }
+
+    function aplicarTemplate(tipo) {
+      const templates = {
+        lancamento: { produto: "Lançamento Exclusivo", descricao: "🎉 Produto inovador com preço promocional de lançamento por tempo limitado!" },
+        promocao: { produto: inputProduto.value || "Super Oferta", descricao: "🔥 Promoção relâmpago! Desconto de até 50% nas primeiras horas!" },
+        depoimento: { produto: inputProduto.value || "Produto Incrível", descricao: "💬 'Nunca vi nada igual! Recomendo demais!' - Cliente satisfeito" },
+        comoFunciona: { produto: inputProduto.value || "Solução Prática", descricao: "⚙️ Fácil de usar: 3 passos simples e você já está aproveitando todos os benefícios!" },
+        escassez: { produto: inputProduto.value || "Edição Limitada", descricao: "⏰ ÚLTIMAS 10 UNIDADES! Quando acabar, acabou. Corre!" }
+      };
+      
+      const template = templates[tipo];
+      if (template) {
+        if (template.produto && !inputProduto.value) inputProduto.value = template.produto;
+        if (template.descricao) inputDescricao.value = template.descricao;
+        showToast(📋 Template "${tipo}" aplicado! Ajuste e gere o conteúdo.);
+      }
+    }
+
+    btnGerar.addEventListener('click', () => gerarConteudo());
+    btnCopiarTudo.addEventListener('click', () => copiarTudo());
+    
+    document.querySelectorAll('.copy-btn-float').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const targetId = btn.getAttribute('data-copy');
+        const textarea = document.getElementById(targetId);
+        if (textarea) {
+          let nomeCampo = targetId === 'roteiro' ? 'Roteiro' : targetId === 'legenda' ? 'Legenda' : 'Hashtags';
+          copyToClipboard(textarea.value, nomeCampo);
+        }
+      });
+    });
+    
+    document.querySelectorAll('.template-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const templateType = btn.getAttribute('data-template');
+        aplicarTemplate(templateType);
+      });
+    });
+    
+    [inputProduto, inputDescricao, inputLink].forEach(campo => {
+      campo.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          gerarConteudo();
+        }
+      });
+    });
+    
+    [textareaRoteiro, textareaLegenda, textareaHashtags].forEach(ta => {
+      ta.addEventListener('input', updateMetrics);
+    });
+    
+    updateMetrics();
+  })();
+</script>
+</body>
+</html>
